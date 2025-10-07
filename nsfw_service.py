@@ -15,6 +15,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/")
+def root():
+    return {"message": "NSFW check API is running!"}
+
 # Load NSFW classifier model once at startup
 classifier = pipeline("image-classification", model="giacomoarienti/nsfw-classifier")
 
